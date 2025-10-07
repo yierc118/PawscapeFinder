@@ -14,7 +14,8 @@ export default function Home() {
   const [selectedDistricts, setSelectedDistricts] = useState<string[]>([]);
   const [selectedPark, setSelectedPark] = useState<Park | null>(null);
   const [showFilterSheet, setShowFilterSheet] = useState(false);
-  const [showOnboarding, setShowOnboarding] = useState(false);
+  // Initialize as null to indicate loading state, preventing flash
+  const [showOnboarding, setShowOnboarding] = useState<boolean | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 
   // Check localStorage for existing profile on mount
@@ -154,11 +155,13 @@ export default function Home() {
         />
       )}
 
-      {/* Onboarding Dialog */}
-      <OnboardingDialog 
-        open={showOnboarding}
-        onComplete={handleOnboardingComplete}
-      />
+      {/* Onboarding Dialog - only render when state is determined */}
+      {showOnboarding !== null && (
+        <OnboardingDialog 
+          open={showOnboarding}
+          onComplete={handleOnboardingComplete}
+        />
+      )}
     </div>
   );
 }
