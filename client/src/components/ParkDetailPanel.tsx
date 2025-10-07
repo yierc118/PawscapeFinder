@@ -2,6 +2,7 @@ import { X, MapPin, Navigation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Park } from './MapView';
+import ParkStatus from './ParkStatus';
 
 interface ParkDetailPanelProps {
   park: Park | null;
@@ -91,6 +92,9 @@ export default function ParkDetailPanel({ park, onClose }: ParkDetailPanelProps)
               </div>
             </div>
           )}
+          
+          {/* Park Status Updates */}
+          <ParkStatus parkId={park.id} />
           
           {/* Actions */}
           <div className="space-y-3 pt-4">
