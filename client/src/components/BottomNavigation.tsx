@@ -1,0 +1,47 @@
+import { Home, Map, Heart, User, Image } from 'lucide-react';
+
+type NavItem = 'home' | 'map' | 'saved' | 'profile' | 'album';
+
+interface BottomNavigationProps {
+  active?: NavItem;
+  onNavigate?: (item: NavItem) => void;
+}
+
+export default function BottomNavigation({ active = 'map', onNavigate }: BottomNavigationProps) {
+  const navItems = [
+    { id: 'home' as NavItem, icon: Home, label: 'Home' },
+    { id: 'saved' as NavItem, icon: Heart, label: 'Saved' },
+    { id: 'map' as NavItem, icon: Map, label: 'Map' },
+    { id: 'album' as NavItem, icon: Image, label: 'Album' },
+    { id: 'profile' as NavItem, icon: User, label: 'Profile' },
+  ];
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-[1000] safe-area-inset-bottom">
+      <div className="flex justify-around items-center h-16">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = active === item.id;
+          
+          return (
+            <button
+              key={item.id}
+              onClick={() => onNavigate?.(item.id)}
+              className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors"
+              data-testid={`button-nav-${item.id}`}
+            >
+              <Icon 
+                className={`w-6 h-6 ${isActive ? 'text-primary' : 'text-muted-foreground'}`}
+              />
+              <span 
+                className={`text-xs ${isActive ? 'text-primary font-medium' : 'text-muted-foreground'}`}
+              >
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
