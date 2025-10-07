@@ -1,5 +1,5 @@
 import { Map, Heart, PawPrint, Image, Users } from 'lucide-react';
-import { Link, useLocation } from 'wouter';
+import { useLocation } from 'wouter';
 
 type NavItem = 'pawfect' | 'map' | 'saved' | 'profile' | 'album';
 
@@ -17,7 +17,7 @@ const navRoutes: Record<NavItem, string> = {
 };
 
 export default function BottomNavigation({ active, onNavigate }: BottomNavigationProps) {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   
   const navItems = [
     { id: 'pawfect' as NavItem, icon: Users, label: 'Paw-fect Match' },
@@ -33,6 +33,12 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
     return 'map';
   };
 
+  const handleNavClick = (item: NavItem) => {
+    const route = navRoutes[item];
+    setLocation(route);
+    onNavigate?.(item);
+  };
+
   const activeItem = getActiveItem();
 
   return (
@@ -41,15 +47,14 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeItem === item.id;
-          const route = navRoutes[item.id];
           
           return (
-            <Link
+            <button
               key={item.id}
-              href={route}
-              onClick={() => onNavigate?.(item.id)}
-              className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors"
+              onClick={() => handleNavClick(item)}
+              className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors cursor-pointer"
               data-testid={`button-nav-${item.id}`}
+              type="button"
             >
               <Icon 
                 className={`w-6 h-6 ${isActive ? 'text-primary' : 'text-muted-foreground'}`}
@@ -59,7 +64,7 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
               >
                 {item.label}
               </span>
-            </Link>
+            </button>
           );
         })}
       </div>
