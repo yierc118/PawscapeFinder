@@ -51,7 +51,7 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
           return (
             <button
               key={item.id}
-              onClick={() => handleNavClick(item)}
+              onClick={() => handleNavClick(item.id)}
               className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors cursor-pointer"
               data-testid={`button-nav-${item.id}`}
               type="button"

@@ -1,0 +1,72 @@
+Feature Objective
+Add a React component that enables users to submit and view quick, one-tap status updates for dog parks, providing real-time community-driven information beyond static government data.
+
+Integration with Existing Structure
+
+Component Location: Create a new ParkStatus component that integrates with the existing park detail view/modal
+
+State Management: Use React state and localStorage for data persistence
+
+Data Flow: User submissions should update component state and localStorage, immediately reflecting changes in the UI
+
+File Structure: Create /src/components/ParkStatus.jsx and import into existing park detail component
+
+Helpful Context
+
+Tech Stack: React functional components with hooks
+
+Existing Features: Building upon park detail view from Interactive Map
+
+User Flow: Users should see current status and be able to submit new reports in < 3 clicks
+
+Design System: Maintain existing bright, airy aesthetic with friendly, minimal UI
+
+Specific Outputs, Constraints, and Implementation Notes
+
+Output Files:
+
+Create /src/components/ParkStatus.jsx
+
+Modify existing park detail component to import and use ParkStatus
+
+Update any relevant state management
+
+Component Requirements:
+
+Status Options: 4-5 one-tap buttons with icons and labels:
+
+💧 Water Fountain
+
+🧹 Cleanliness
+
+🐕 Crowd Level
+
+✅ Overall Condition
+
+State Management: Use useState for form state, useEffect for localStorage persistence
+
+Data Structure: Store submissions in localStorage keyed by park ID: parkStatus_{parkId}
+
+Visual Feedback: Show current status summary and submission history
+
+Implementation Details:
+
+Use functional React components with hooks
+
+Maintain existing React project structure and styling approach
+
+Ensure mobile-responsive design
+
+Include loading states and success/error feedback
+
+Constraints:
+
+Client-side only with localStorage persistence
+
+No backend API calls required
+
+Must work with existing park data structure
+
+Preserve all existing functionality
+
+Please implement the ParkStatus component and integrate it with the existing park detail view, maintaining the React codebase structure and all current features.
