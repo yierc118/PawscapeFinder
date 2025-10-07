@@ -1,16 +1,49 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import MapView, { Park } from '@/components/MapView';
 import SearchBar from '@/components/SearchBar';
 import BottomNavigation from '@/components/BottomNavigation';
 import ParkDetailPanel from '@/components/ParkDetailPanel';
 import FilterSheet from '@/components/FilterSheet';
+import OnboardingDialog, { UserProfile } from '@/components/OnboardingDialog';
+
+const STORAGE_KEY = 'pawscape_user_profile';
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDistricts, setSelectedDistricts] = useState<string[]>([]);
   const [selectedPark, setSelectedPark] = useState<Park | null>(null);
   const [showFilterSheet, setShowFilterSheet] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+
+  // Check localStorage for existing profile on mount
+  useEffect(() => {
+    const storedProfile = localStorage.getItem(STORAGE_KEY);
+    if (storedProfile) {
+      try {
+        const profile = JSON.parse(storedProfile) as UserProfile;
+        if (profile.onboardingComplete) {
+          setUserProfile(profile);
+          setShowOnboarding(false);
+        } else {
+          setShowOnboarding(true);
+        }
+      } catch (error) {
+        console.error('Error parsing stored profile:', error);
+        setShowOnboarding(true);
+      }
+    } else {
+      setShowOnboarding(true);
+    }
+  }, []);
+
+  const handleOnboardingComplete = (profile: UserProfile) => {
+    // Save to localStorage
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    setUserProfile(profile);
+    setShowOnboarding(false);
+  };
 
   // Fetch parks from API
   const { data: parks = [], isLoading, error } = useQuery<Park[]>({
@@ -120,6 +153,12 @@ export default function Home() {
           onClose={() => setShowFilterSheet(false)}
         />
       )}
+
+      {/* Onboarding Dialog */}
+      <OnboardingDialog 
+        open={showOnboarding}
+        onComplete={handleOnboardingComplete}
+      />
     </div>
   );
 }
