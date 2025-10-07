@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, decimal } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -16,3 +16,16 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Park schema for LCSD data
+export const parkSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  address: z.string(),
+  district: z.string(),
+  latitude: z.number(),
+  longitude: z.number(),
+  facilities: z.array(z.string()).optional(),
+});
+
+export type Park = z.infer<typeof parkSchema>;
