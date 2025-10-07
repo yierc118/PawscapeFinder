@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 
 // Custom paw marker icon
 const createPawIcon = (isSelected: boolean = false) => {
-  const color = isSelected ? '#0ea5e9' : '#16a34a';
+  const color = isSelected ? '#5eb0d4' : '#54a876';
   const size = isSelected ? 40 : 32;
   
   return L.divIcon({
@@ -99,7 +99,7 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
             style="
               width: 100%;
               padding: 8px 16px;
-              background: #16a34a;
+              background: #54a876;
               color: white;
               border: none;
               border-radius: 9999px;
