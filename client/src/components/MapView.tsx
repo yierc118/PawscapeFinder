@@ -117,6 +117,8 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
 
       marker.on('click', () => {
         if (onParkClick) {
+          // Close the popup when opening detail panel
+          marker.closePopup();
           onParkClick(park);
         }
       });
@@ -127,6 +129,8 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
         if (button) {
           button.addEventListener('click', () => {
             if (onParkClick) {
+              // Close the popup when opening detail panel
+              marker.closePopup();
               onParkClick(park);
             }
           });
@@ -151,7 +155,8 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
         mapRef.current.setView([park.latitude, park.longitude], 15, {
           animate: true,
         });
-        markersRef.current[selectedParkId].openPopup();
+        // Don't open popup when detail panel is showing
+        // markersRef.current[selectedParkId].openPopup();
       }
     }
   }, [selectedParkId, parks]);
