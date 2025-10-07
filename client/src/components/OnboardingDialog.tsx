@@ -3,9 +3,10 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { MapPin, User, Dog } from 'lucide-react';
+import { User, Dog } from 'lucide-react';
 import pugImage from '@assets/getty-images-4L0Ie8VmelA-unsplash_1759823902520.jpg';
 import corgiImage from '@assets/undine-tackmann-8mxSINYFoSw-unsplash_1759823902523.jpg';
+import pawscapeLogo from '@assets/pawscape_logo_1759824563820.png';
 
 interface OnboardingDialogProps {
   open: boolean;
@@ -203,8 +204,8 @@ export default function OnboardingDialog({ open, onComplete }: OnboardingDialogP
             </DialogDescription>
             <div className="space-y-6">
               <div className="text-center space-y-2">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-8 h-8 text-primary" />
+                <div className="w-24 h-24 mx-auto mb-4">
+                  <img src={pawscapeLogo} alt="Pawscape" className="w-full h-full object-contain" />
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">One last thing</h2>
                 <p className="text-muted-foreground">
