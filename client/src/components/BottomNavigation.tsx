@@ -42,7 +42,7 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
   const activeItem = getActiveItem();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-[1000] safe-area-inset-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-[1003] safe-area-inset-bottom pointer-events-auto">
       <div className="flex justify-around items-center h-16">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -52,7 +52,7 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors cursor-pointer relative"
               data-testid={`button-nav-${item.id}`}
               type="button"
             >
