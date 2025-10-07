@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -84,16 +84,21 @@ export default function OnboardingDialog({ open, onComplete }: OnboardingDialogP
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
         {step === 1 && (
-          <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <User className="w-8 h-8 text-primary" />
+          <>
+            <DialogTitle className="sr-only">Welcome to Pawscape</DialogTitle>
+            <DialogDescription className="sr-only">
+              Enter your name to get started
+            </DialogDescription>
+            <div className="space-y-6">
+              <div className="text-center space-y-2">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <User className="w-8 h-8 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold text-foreground">Welcome to Pawscape!</h2>
+                <p className="text-muted-foreground">
+                  Find the best dog parks in Hong Kong
+                </p>
               </div>
-              <h2 className="text-2xl font-bold text-foreground">Welcome to Pawscape!</h2>
-              <p className="text-muted-foreground">
-                Find the best dog parks in Hong Kong
-              </p>
-            </div>
 
             <div className="space-y-4">
               <div className="space-y-2">
@@ -119,19 +124,25 @@ export default function OnboardingDialog({ open, onComplete }: OnboardingDialogP
               </Button>
             </div>
           </div>
+          </>
         )}
 
         {step === 2 && (
-          <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Dog className="w-8 h-8 text-primary" />
+          <>
+            <DialogTitle className="sr-only">Tell us about your pup</DialogTitle>
+            <DialogDescription className="sr-only">
+              Enter your dog's name and choose a profile picture
+            </DialogDescription>
+            <div className="space-y-6">
+              <div className="text-center space-y-2">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Dog className="w-8 h-8 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold text-foreground">Tell us about your pup</h2>
+                <p className="text-muted-foreground">
+                  We'd love to meet your furry friend
+                </p>
               </div>
-              <h2 className="text-2xl font-bold text-foreground">Tell us about your pup</h2>
-              <p className="text-muted-foreground">
-                We'd love to meet your furry friend
-              </p>
-            </div>
 
             <div className="space-y-4">
               <div className="space-y-2">
@@ -181,19 +192,25 @@ export default function OnboardingDialog({ open, onComplete }: OnboardingDialogP
               </Button>
             </div>
           </div>
+          </>
         )}
 
         {step === 3 && (
-          <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="w-8 h-8 text-primary" />
+          <>
+            <DialogTitle className="sr-only">Location Permission</DialogTitle>
+            <DialogDescription className="sr-only">
+              Allow location access to find nearby dog parks
+            </DialogDescription>
+            <div className="space-y-6">
+              <div className="text-center space-y-2">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold text-foreground">One last thing</h2>
+                <p className="text-muted-foreground">
+                  We need your location to show you nearby dog parks
+                </p>
               </div>
-              <h2 className="text-2xl font-bold text-foreground">One last thing</h2>
-              <p className="text-muted-foreground">
-                We need your location to show you nearby dog parks
-              </p>
-            </div>
 
             <div className="space-y-4">
               <div className="bg-muted/50 rounded-lg p-4 space-y-2">
@@ -212,6 +229,7 @@ export default function OnboardingDialog({ open, onComplete }: OnboardingDialogP
               </Button>
             </div>
           </div>
+          </>
         )}
       </DialogContent>
     </Dialog>
