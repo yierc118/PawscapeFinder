@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { User, Dog, LogOut } from 'lucide-react';
 import { UserProfile } from '@/components/OnboardingDialog';
+import BottomNavigation from '@/components/BottomNavigation';
 import pugImage from '@assets/getty-images-4L0Ie8VmelA-unsplash_1759823902520.jpg';
 import corgiImage from '@assets/undine-tackmann-8mxSINYFoSw-unsplash_1759823902523.jpg';
 
@@ -52,7 +53,7 @@ export default function Profile() {
   const avatarImage = dogAvatars[profile.dogAvatar];
 
   return (
-    <div className="h-screen w-full bg-background overflow-y-auto">
+    <div className="h-screen w-full bg-background overflow-y-auto relative">
       <div className="container max-w-2xl mx-auto p-4 space-y-6 pb-24">
         {/* Header */}
         <div className="pt-4 pb-2">
@@ -122,6 +123,9 @@ export default function Profile() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Bottom Navigation */}
+      <BottomNavigation active="profile" />
     </div>
   );
 }

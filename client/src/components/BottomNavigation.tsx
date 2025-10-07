@@ -1,4 +1,5 @@
-import { Home, Map, Heart, User, Image } from 'lucide-react';
+import { Home, Map, Heart, PawPrint, Image } from 'lucide-react';
+import { Link, useLocation } from 'wouter';
 
 type NavItem = 'home' | 'map' | 'saved' | 'profile' | 'album';
 
@@ -7,25 +8,45 @@ interface BottomNavigationProps {
   onNavigate?: (item: NavItem) => void;
 }
 
-export default function BottomNavigation({ active = 'map', onNavigate }: BottomNavigationProps) {
+const navRoutes: Record<NavItem, string> = {
+  home: '/',
+  map: '/',
+  saved: '/',
+  album: '/',
+  profile: '/profile',
+};
+
+export default function BottomNavigation({ active, onNavigate }: BottomNavigationProps) {
+  const [location] = useLocation();
+  
   const navItems = [
     { id: 'home' as NavItem, icon: Home, label: 'Home' },
     { id: 'saved' as NavItem, icon: Heart, label: 'Saved' },
     { id: 'map' as NavItem, icon: Map, label: 'Map' },
     { id: 'album' as NavItem, icon: Image, label: 'Album' },
-    { id: 'profile' as NavItem, icon: User, label: 'Profile' },
+    { id: 'profile' as NavItem, icon: PawPrint, label: 'Profile' },
   ];
+
+  const getActiveItem = (): NavItem => {
+    if (active) return active;
+    if (location === '/profile') return 'profile';
+    return 'map';
+  };
+
+  const activeItem = getActiveItem();
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-[1000] safe-area-inset-bottom">
       <div className="flex justify-around items-center h-16">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = active === item.id;
+          const isActive = activeItem === item.id;
+          const route = navRoutes[item.id];
           
           return (
-            <button
+            <Link
               key={item.id}
+              href={route}
               onClick={() => onNavigate?.(item.id)}
               className="flex flex-col items-center justify-center gap-1 flex-1 h-full hover-elevate active-elevate-2 transition-colors"
               data-testid={`button-nav-${item.id}`}
@@ -38,7 +59,7 @@ export default function BottomNavigation({ active = 'map', onNavigate }: BottomN
               >
                 {item.label}
               </span>
-            </button>
+            </Link>
           );
         })}
       </div>
