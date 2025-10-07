@@ -1,0 +1,75 @@
+Overall Objective
+Build a functional MVP (V1) of "Pawscape," a hyper-local dog park finder web app for Hong Kong. The core value is a fast, interactive map showing dog-friendly parks in Sheung Wan, Kennedy Town, and Sai Kung, using official government data.
+
+Basic App Flow
+
+Immediate Map View: User opens the app and is immediately presented with the main screen: a full-screen interactive map.
+
+Discovery: The map is pre-centered on Hong Kong. Dog parks from the target districts are automatically displayed as custom markers.
+
+Information: When a user clicks a park marker, a popup appears showing the park's name, address, and a link to view more details.
+
+Detail View: Clicking "More Details" opens a simple sidebar or panel with the park's full information (name, address, facilities) fetched from the LCSD API.
+
+First Prioritized MVP Feature: The Interactive Park Map
+This is the core of the app. The task is to build a single-page web app that:
+
+Fetches park data directly from the LCSD API.
+
+Displays this data on a Leaflet/OpenStreetMap.
+
+Shows a park's basic and detailed info when its marker is interacted with.
+
+Helpful Context
+
+User Problem: Hard to find accurate, locational info on dog parks in specific HK districts.
+
+User Story: "As a dog owner, I want to see a map of nearby dog parks so I can quickly find one to visit."
+
+Desired Aesthetics: Clean, bright, and airy. Use a fresh, friendly color scheme (e.g., soft whites, a vibrant green or blue as an accent). The UI should be minimal and not clutter the map.
+
+API Details:
+
+Endpoint: https://api.data.gov.hk/v2/filter?q=%7B%22resource%22%3A%22http%3A%2F%2Fwww.lcsd.gov.hk%2Fdatagovhk%2Ffacility%2Ffacility-dgpg.json%22%7D
+
+The API returns a JSON array of objects.
+
+Key fields: name, address, district, latitude, longitude.
+
+Specific Outputs, Constraints, and Implementation Notes
+
+Tech Stack:
+
+Frontend: HTML, CSS, JavaScript.
+
+Mapping: Leaflet.js library with OpenStreetMap tiles.
+
+Data: Fetch data directly from the LCSD API client-side.
+
+Specific Outputs:
+
+A single, runnable index.html file.
+
+Inline <style> tags for a clean, modern CSS.
+
+Inline <script> tags containing all the JavaScript logic.
+
+Implementation Instructions:
+
+Map Setup: Initialize a Leaflet map centered on Hong Kong coordinates [22.3193, 114.1694] with a suitable zoom level (e.g., 12).
+
+Data Fetching & Filtering: Use fetch() to get data from the LCSD API and filter it for "Central and Western" and "Sai Kung" districts.
+
+Marker Creation: Loop through the filtered parks. For each, create a Leaflet marker at [park.latitude, park.longitude]. Use a custom, friendly icon (e.g., a dog paw).
+
+Popups & Details: Bind a popup to each marker with basic info. Implement a simple detail view (e.g., in a sidebar) that shows more park data when "More Details" is clicked.
+
+Styling: Style the map container to be full-screen. Ensure the popup and detail view have a clean, modern look.
+
+Constraints:
+
+This must be a client-side-only application for MVP 1. A backend including a database will be built in a later stage. The goal is a working map that displays the correct parks using the government API as the initial data source.
+
+The code should be self-contained in one HTML file for simplicity.
+
+Focus on functionality over perfection.
