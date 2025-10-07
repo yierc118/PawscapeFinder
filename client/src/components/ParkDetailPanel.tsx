@@ -28,7 +28,7 @@ export default function ParkDetailPanel({ park, onClose }: ParkDetailPanelProps)
       />
       
       {/* Panel */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl z-[1002] max-h-[80vh] overflow-hidden md:bottom-auto md:right-0 md:top-0 md:left-auto md:w-96 md:rounded-none md:max-h-screen animate-in slide-in-from-bottom md:slide-in-from-right duration-300">
+      <div className="fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl z-[1002] max-h-[80vh] md:bottom-auto md:right-0 md:top-0 md:left-auto md:w-96 md:rounded-none md:max-h-screen animate-in slide-in-from-bottom md:slide-in-from-right duration-300 flex flex-col">
         {/* Drag handle for mobile */}
         <div className="flex justify-center pt-2 pb-1 md:hidden">
           <div className="w-12 h-1 bg-muted rounded-full" />
@@ -60,7 +60,7 @@ export default function ParkDetailPanel({ park, onClose }: ParkDetailPanelProps)
         </div>
         
         {/* Content */}
-        <div className="p-6 space-y-6 overflow-y-auto max-h-[calc(80vh-140px)] md:max-h-[calc(100vh-140px)]">
+        <div className="flex-1 p-6 space-y-6 overflow-y-auto">
           {/* Address */}
           <div className="space-y-2">
             <div className="flex items-start gap-3">
