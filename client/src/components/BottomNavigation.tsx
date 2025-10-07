@@ -1,7 +1,7 @@
-import { Home, Map, Heart, PawPrint, Image } from 'lucide-react';
+import { Map, Heart, PawPrint, Image, Users } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
-type NavItem = 'home' | 'map' | 'saved' | 'profile' | 'album';
+type NavItem = 'pawfect' | 'map' | 'saved' | 'profile' | 'album';
 
 interface BottomNavigationProps {
   active?: NavItem;
@@ -9,7 +9,7 @@ interface BottomNavigationProps {
 }
 
 const navRoutes: Record<NavItem, string> = {
-  home: '/',
+  pawfect: '/',
   map: '/',
   saved: '/',
   album: '/',
@@ -20,7 +20,7 @@ export default function BottomNavigation({ active, onNavigate }: BottomNavigatio
   const [location] = useLocation();
   
   const navItems = [
-    { id: 'home' as NavItem, icon: Home, label: 'Home' },
+    { id: 'pawfect' as NavItem, icon: Users, label: 'Paw-fect Match' },
     { id: 'saved' as NavItem, icon: Heart, label: 'Saved' },
     { id: 'map' as NavItem, icon: Map, label: 'Map' },
     { id: 'album' as NavItem, icon: Image, label: 'Album' },

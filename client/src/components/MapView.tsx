@@ -1,33 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import pawscapeLogoUrl from '@assets/pawscape_logo_1759824563820.png';
 
-// Custom paw marker icon
-const createPawIcon = (isSelected: boolean = false) => {
-  const color = isSelected ? '#5eb0d4' : '#54a876';
-  const size = isSelected ? 40 : 32;
+// Custom Pawscape logo marker icon
+const createPawscapeIcon = (isSelected: boolean = false) => {
+  const size = isSelected ? 48 : 40;
+  const borderColor = isSelected ? '#5eb0d4' : '#54a876';
   
   return L.divIcon({
-    className: 'custom-paw-marker',
+    className: 'custom-pawscape-marker',
     html: `
       <div style="
         width: ${size}px;
         height: ${size}px;
-        background: white;
         border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        border: 3px solid ${borderColor};
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
         transition: all 0.2s;
+        background: white;
       ">
-        <svg width="${size * 0.6}" height="${size * 0.6}" viewBox="0 0 24 24" fill="${color}">
-          <path d="M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2M7 7C5.9 7 5 7.9 5 9C5 10.1 5.9 11 7 11C8.1 11 9 10.1 9 9C9 7.9 8.1 7 7 7M17 7C15.9 7 15 7.9 15 9C15 10.1 15.9 11 17 11C18.1 11 19 10.1 19 9C19 7.9 18.1 7 17 7M4 12C2.9 12 2 12.9 2 14C2 15.1 2.9 16 4 16C5.1 16 6 15.1 6 14C6 12.9 5.1 12 4 12M20 12C18.9 12 18 12.9 18 14C18 15.1 18.9 16 20 16C21.1 16 22 15.1 22 14C22 12.9 21.1 12 20 12M12 13C9.8 13 8 14.8 8 17C8 19.2 9.8 21 12 21C14.2 21 16 19.2 16 17C16 14.8 14.2 13 12 13Z"/>
-        </svg>
+        <img src="${pawscapeLogoUrl}" alt="Park" style="
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        " />
       </div>
     `,
     iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -size],
   });
 };
 
@@ -87,7 +90,7 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
     parks.forEach(park => {
       const isSelected = park.id === selectedParkId;
       const marker = L.marker([park.latitude, park.longitude], {
-        icon: createPawIcon(isSelected),
+        icon: createPawscapeIcon(isSelected),
       }).addTo(mapRef.current!);
 
       const popupContent = `
@@ -145,7 +148,7 @@ export default function MapView({ parks, selectedParkId, onParkClick }: MapViewP
   useEffect(() => {
     Object.entries(markersRef.current).forEach(([id, marker]) => {
       const isSelected = id === selectedParkId;
-      marker.setIcon(createPawIcon(isSelected));
+      marker.setIcon(createPawscapeIcon(isSelected));
     });
 
     // Pan to selected park
